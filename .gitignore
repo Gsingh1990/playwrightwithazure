@@ -6,7 +6,6 @@ node_modules/
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
-/playwright.service.config.js
 /allure-results/
 /allure-report/
 /state.json
