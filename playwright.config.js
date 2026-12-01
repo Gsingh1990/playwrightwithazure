@@ -1,13 +1,13 @@
 // @ts-check
 import { defineConfig, devices } from '@playwright/test';
+import { loadEnvFile } from 'node:process';
+
+loadEnvFile();
 
 /**
  * Read environment variables from file.
- * https://github.com/motdotla/dotenv
+ * GitHub Actions already provides CI=true; this loads it for local runs.
  */
-// import dotenv from 'dotenv';
-// import path from 'path';
-// dotenv.config({ path: path.resolve(__dirname, '.env') });
 
 /**
  * @see https://playwright.dev/docs/test-configuration
@@ -25,7 +25,8 @@ export default defineConfig({
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: [
     ["list"],
-    ["allure-playwright"]
+    ["allure-playwright"],
+    ["html", { open: "never" }]
   ],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
