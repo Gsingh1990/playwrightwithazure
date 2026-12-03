@@ -118,7 +118,7 @@ test("@Web client app login refactored with special locators", async ({
     .pressSequentially("ind", { delay: 150 });
   await page.getByRole("button", { name: "India" }).nth(1).click();
   await expect(page.locator(".user__name > label")).toHaveText(userEmail);
-  await page.getByRole('link', {name: 'PLACE ORDER'}).click();
+  await page.locator(".action__submit").click();
   await expect(page.locator(".hero-primary")).toContainText(
     "Thankyou for the order.",
   );
